@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+
+allowBuilds:
+  bcrypt: set this to true or false
+  electron: set this to true or false
+  esbuild: false
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@swc/core'
+  - bcrypt
+  - electron
+  - esbuild

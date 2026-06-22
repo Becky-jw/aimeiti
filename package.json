@@ -1,0 +1,35 @@
+{
+  "name": "workbuddy-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WorkBuddy 同类自媒体 PC 端应用 — monorepo root",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:api": "pnpm --filter @workbuddy/api start:dev",
+    "dev:web": "pnpm --filter @workbuddy/web dev",
+    "dev:desktop": "pnpm --filter @workbuddy/desktop dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "db:up": "docker compose -f docker-compose.yml up -d",
+    "db:down": "docker compose -f docker-compose.yml down",
+    "db:logs": "docker compose -f docker-compose.yml logs -f postgres",
+    "pg:init": "node scripts/pg-portable.mjs init",
+    "pg:start": "node scripts/pg-portable.mjs start",
+    "pg:stop": "node scripts/pg-portable.mjs stop",
+    "pg:status": "node scripts/pg-portable.mjs status",
+    "pg:reset": "node scripts/pg-portable.mjs reset",
+    "db:migrate": "pnpm --filter @workbuddy/api migration:run",
+    "db:migrate:revert": "pnpm --filter @workbuddy/api migration:revert"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.3",
+    "@types/node": "^24.12.0",
+    "rimraf": "^6.0.1"
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: workbuddy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: workbuddy
+      POSTGRES_PASSWORD: workbuddy_dev_pwd
+      POSTGRES_DB: workbuddy
+    ports:
+      - '5433:5432'
+    volumes:
+      - workbuddy_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workbuddy -d workbuddy']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  workbuddy_pg_data:
